@@ -27,9 +27,35 @@ nevertheless | тем не менее | in spite of what has just been said | Th
 numerous | многочисленный | very many; a large number of | Numerous errors can happen when data is sent. |
 furthermore | кроме того | and also; used to add one more point | Furthermore, explain one disadvantage. |
 since | с тех пор как; так как | from a time in the past until now; or because | Since the data is large, it takes a long time to send. |
+grow up | вырасти (стать взрослым) | to change from a child into an adult | Li grew up in a city in Malaysia. |
+tough | трудный, тяжёлый | difficult and needing a lot of effort | She found the first year of study tough. |
+ban | запрещать | to say officially that people must not do something | Her mother had always banned her from the kitchen. |
+run through | прорепетировать, прогнать | to practise something from start to finish | We run through our lines before the play. |
+in front of | перед (кем-то, чем-то) | where people can see you; at the place before someone or something | She acts in front of a big crowd. |
+audience | зрители, аудитория | the people who watch or listen to a show or talk | The actor speaks in front of a big audience. |
+exhausting | изнурительный | making you feel very, very tired | Acting is mentally and physically exhausting. |
+eventually | в конце концов | after a long time or after many things happen | When I eventually get home, I sleep. |
+occasion | случай, раз | a time when something happens | On both previous occasions, I did the repairs. |
+carry out | выполнять, проводить | to do a job or an experiment | Carry out the test three times. |
+repair | ремонт, починка | the work of making something that is broken work again | He carried out repairs to the Space Station. |
+adopt | перенять, принять | to start to use a new way of doing things | I will adopt the same sleeping habits as the crew. |
+pattern | закономерность, режим, узор | a regular way in which something is done or happens | Describe the pattern in the numbers. |
+conversation | разговор, беседа | a talk between two or more people | The conversations are short and not relaxed. |
+prepare | готовить(ся) | to make ready before something happens | However carefully you prepare, the test is hard. |
+compete | соревноваться | to try to win against other people | I would not be able to compete in the race. |
+meal | приём пищи, еда | food that you eat at one time, such as breakfast or dinner | I always have a large meal in the evening. |
+awake | не спящий | not sleeping | I often lie awake for much of the night. |
+have been … for | был(а) (уже) … в течение | used to say how long a state has lasted until now | She has been a surgeon for over 15 years. |
+aimed at | рассчитанный на, предназначенный для | made for a certain kind of people | These cartoons are aimed at teenagers. |
+restful | спокойный, расслабляющий | making you feel calm and relaxed | I find it restful to listen to music. |
+satisfying | приносящий удовлетворение | giving you a pleasant feeling because you did something well | I find the work restful and satisfying. |
 
 ## 3 Physics 0625::00 Practical skills
 accurate | точный | very close to the true or exact value | Which method gives the most accurate value for the period? |
 thickness | толщина | how thick something is; the distance between its two opposite sides | Measure the thickness of the wire. |
 metal strip | металлическая полоска | a long, thin, flat piece of metal | The metal strip bends when it is heated. |
 single | один, единственный | only one; not more than one | Use a single wire to join the two parts. |
+
+## 3 Physics 0625::06 Space physics
+mission | миссия, задание | an important job that people are sent to do, often far away | This is the third space mission of the astronaut. |
+spacewalk | выход в открытый космос | work that an astronaut does outside the spacecraft | The astronaut did a spacewalk to fix the antenna. |

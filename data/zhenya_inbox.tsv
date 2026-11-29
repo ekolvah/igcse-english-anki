@@ -33,27 +33,27 @@ id	day	word	context	status	result	term
 1795637442728	2026-11-25	Numerous		добавлено	многочисленный → Question language	numerous
 1795637479146	2026-11-25	Furthermore		добавлено	кроме того → Question language	furthermore
 1795637500815	2026-11-25	Since		добавлено	с тех пор как; так как → Question language	since
-1795875643636	2026-11-28	Grew up	Li Daniels grew in the Malaysian city of Malacca	ждёт		
-1795875768917	2026-11-28	Tough	To study economics ten years ago she found things tough	ждёт		
-1795876298457	2026-11-28	Banned	But Li's mother had always banned her from the kitchen	ждёт		
-1795883073898	2026-11-28	through	We spend time running through our lines	ждёт		
-1795883095975	2026-11-28	front	in front of a big audience	ждёт		
-1795883119710	2026-11-28	audience	in front of a big audience	ждёт		
-1795883156748	2026-11-28	exhausting	Acting is mentally and physically exhausting	ждёт		
-1795883180807	2026-11-28	eventually	When I eventually get home	ждёт		
-1795883201487	2026-11-28	mission	on my third space mission	ждёт		
-1795883237878	2026-11-28	occasions	On both previous occasions, I carried out	ждёт		
-1795883264791	2026-11-28	carried	I carried out repairs to the Space Station	ждёт		
-1795883297787	2026-11-28	repairs	carried out repairs to the Space Station	ждёт		
-1795883317263	2026-11-28	spacewalks	doing research, spacewalks and lots of everyday tasks	ждёт		
-1795883342041	2026-11-28	adopted	I'll have adopted all the eating, sleeping and exercise patterns	ждёт		
-1795883364752	2026-11-28	patterns	eating, sleeping and exercise patterns that we have to follow	ждёт		
-1795883392660	2026-11-28	conversations	the conversations are unlikely to be relaxed	ждёт		
-1795883435323	2026-11-28	prepare	however carefully you prepare	ждёт		
-1795883463220	2026-11-28	compete	I wouldn't be able to compete	ждёт		
-1795883489295	2026-11-28	meal	I always have a large meal	ждёт		
-1795883511596	2026-11-28	awake	I still often lie awake for much of the night	ждёт		
-1795883535073	2026-11-28	been	Although I've been a surgeon for over 15 years	ждёт		
-1795883560475	2026-11-28	aimed	cartoons aimed at teenagers	ждёт		
-1795883581646	2026-11-28	restful	find it restful	ждёт		
-1795883606264	2026-11-28	satisfying	and I find it restful and satisfying	ждёт		
+1795875643636	2026-11-28	Grew up	Li Daniels grew in the Malaysian city of Malacca	добавлено	вырасти → Question language	grow up
+1795875768917	2026-11-28	Tough	To study economics ten years ago she found things tough	добавлено	трудный → Question language	tough
+1795876298457	2026-11-28	Banned	But Li's mother had always banned her from the kitchen	добавлено	запрещать → Question language	ban
+1795883073898	2026-11-28	through	We spend time running through our lines	добавлено	прорепетировать → Question language	run through
+1795883095975	2026-11-28	front	in front of a big audience	добавлено	перед → Question language	in front of
+1795883119710	2026-11-28	audience	in front of a big audience	добавлено	зрители → Question language	audience
+1795883156748	2026-11-28	exhausting	Acting is mentally and physically exhausting	добавлено	изнурительный → Question language	exhausting
+1795883180807	2026-11-28	eventually	When I eventually get home	добавлено	в конце концов → Question language	eventually
+1795883201487	2026-11-28	mission	on my third space mission	добавлено	миссия → Space physics	mission
+1795883237878	2026-11-28	occasions	On both previous occasions, I carried out	добавлено	случай → Question language	occasion
+1795883264791	2026-11-28	carried	I carried out repairs to the Space Station	добавлено	выполнять → Question language	carry out
+1795883297787	2026-11-28	repairs	carried out repairs to the Space Station	добавлено	ремонт → Question language	repair
+1795883317263	2026-11-28	spacewalks	doing research, spacewalks and lots of everyday tasks	добавлено	выход в открытый космос → Space physics	spacewalk
+1795883342041	2026-11-28	adopted	I'll have adopted all the eating, sleeping and exercise patterns	добавлено	перенять → Question language	adopt
+1795883364752	2026-11-28	patterns	eating, sleeping and exercise patterns that we have to follow	добавлено	закономерность → Question language	pattern
+1795883392660	2026-11-28	conversations	the conversations are unlikely to be relaxed	добавлено	разговор → Question language	conversation
+1795883435323	2026-11-28	prepare	however carefully you prepare	добавлено	готовить(ся) → Question language	prepare
+1795883463220	2026-11-28	compete	I wouldn't be able to compete	добавлено	соревноваться → Question language	compete
+1795883489295	2026-11-28	meal	I always have a large meal	добавлено	приём пищи → Question language	meal
+1795883511596	2026-11-28	awake	I still often lie awake for much of the night	добавлено	не спящий → Question language	awake
+1795883535073	2026-11-28	been	Although I've been a surgeon for over 15 years	добавлено	был(а) … в течение → Question language	have been … for
+1795883560475	2026-11-28	aimed	cartoons aimed at teenagers	добавлено	рассчитанный на → Question language	aimed at
+1795883581646	2026-11-28	restful	find it restful	добавлено	спокойный → Question language	restful
+1795883606264	2026-11-28	satisfying	and I find it restful and satisfying	добавлено	приносящий удовлетворение → Question language	satisfying
