@@ -57,6 +57,6 @@ id	day	word	context	status	result	term
 1795883560475	2026-11-28	aimed	cartoons aimed at teenagers	добавлено	рассчитанный на → Question language	aimed at
 1795883581646	2026-11-28	restful	find it restful	добавлено	спокойный → Question language	restful
 1795883606264	2026-11-28	satisfying	and I find it restful and satisfying	добавлено	приносящий удовлетворение → Question language	satisfying
-1796042075339	2026-11-30	Restriction	Should social media have an age restriction	ждёт		
-1796042604671	2026-11-30	Friendship	Can online friendships be as meaningful as real-life frendships	ждёт		
-1796047957635	2026-11-30	Endorsement	Speaking Endorsement	ждёт		
+1796042075339	2026-11-30	Restriction	Should social media have an age restriction	добавлено	ограничение → 00 Question language	restriction
+1796042604671	2026-11-30	Friendship	Can online friendships be as meaningful as real-life frendships	добавлено	дружба → 00 Question language	friendship
+1796047957635	2026-11-30	Endorsement	Speaking Endorsement	добавлено	отметка, одобрение (в документе) → 00 Question language	endorsement
