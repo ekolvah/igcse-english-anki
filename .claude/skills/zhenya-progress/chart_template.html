@@ -79,7 +79,7 @@ __KPIS__
 
   <section>
     <h2>Занятия по дням</h2>
-    <p class="note">Столбик — все карточки, которые Женя прошёл за день. Зелёное — ответил с первого раза, жёлтое — ответил верно после ошибки, красное — так и не ответил верно (обычно значит, что бросил занятие на середине). Над столбиком — какая доля карточек с первого раза. Наведите или нажмите на день — все числа этого дня.</p>
+    <p class="note">Столбик — все карточки дня. Зелёное — ответил с первого раза, жёлтое — ответил верно после ошибки, красное — не сделал: бросил карточку на середине или вообще до неё не дошёл, хотя Anki ждал её в этот день. Над столбиком — какая доля открытых карточек с первого раза. Наведите или нажмите на день — все числа этого дня.</p>
     <div class="fig" id="fig">
       <svg id="chart" viewBox="0 0 640 330" role="img" aria-label="Карточки по дням: с первого раза, после ошибки и без верного ответа; доля с первого раза"></svg>
       <div class="tip" id="tip" hidden></div>
@@ -87,7 +87,7 @@ __KPIS__
     <div class="legend">
       <span><i style="background:var(--ok)"></i>с первого раза</span>
       <span><i style="background:var(--mid)"></i>верно после ошибки</span>
-      <span><i style="background:var(--bad)"></i>так и не ответил</span>
+      <span><i style="background:var(--bad)"></i>не сделал (бросил или не дошёл)</span>
     </div>
   </section>
 
@@ -131,7 +131,7 @@ __KPIS__
   <section>
     <h2>Те же числа таблицей</h2>
     <div class="tbl"><table id="tbl">
-      <thead><tr><th>День</th><th>Карточек</th><th>С 1-го раза</th><th>Не ответил</th><th>Ответов</th><th>Минут</th><th>Спросит через 7+ дней</th></tr></thead>
+      <thead><tr><th>День</th><th>Открыл</th><th>С 1-го раза</th><th>Не сделал</th><th>Ответов</th><th>Минут</th><th>Спросит через 7+ дней</th></tr></thead>
       <tbody></tbody>
     </table></div>
   </section>
@@ -146,7 +146,9 @@ const MONF = ["января", "февраля", "марта", "апреля", "�
 days.forEach(o => {
   const [y, m, d] = o.iso.split("-").map(Number);
   o.p = o.seen ? Math.round(100 * o.first / o.seen) : null;  // % карточек с первого раза
-  o.bad = o.seen - o.cards;  // карточки дня без верного ответа
+  o.bad = o.seen - o.cards;  // открыл, но так и не ответил верно
+  o.red = o.bad + o.miss;     // не сделал: бросил или не дошёл
+  o.all = o.seen + o.miss;    // высота столбика
   o.d = days.length > 8 ? `${d}.${String(m).padStart(2, "0")}` : `${d} ${MON[m - 1]}`;
   o.full = `${d} ${MONF[m - 1]}`;
 });
@@ -163,7 +165,7 @@ function el(tag, attrs, text, parent = svg) {
 const L = 48, R = 624, step = (R - L) / Math.max(days.length, 1), cx = i => L + step * (i + .5);
 const dense = days.length > 8;
 // Один график: столбик = карточки дня (seen) — зелёное с первого раза, жёлтое после ошибки, красное без верного ответа
-const dTop = Math.max(...days.map(o => o.seen), 1), dStep = dTop > 120 ? 50 : 20;
+const dTop = Math.max(...days.map(o => o.all), 1), dStep = dTop > 120 ? 50 : 20;
 const yMax = Math.max(dStep, Math.ceil(dTop / dStep) * dStep);
 const C = { T: 44, B: 296 }, cy = v => C.B - v / yMax * (C.B - C.T);
 
@@ -175,18 +177,18 @@ for (let t = 0; t <= yMax; t += dStep) {
 }
 const w = Math.min(64, step * .55), fs = dense ? "font-size:11px" : "";
 days.forEach((o, i) => {
-  if (!o.seen) { el("text", { x: cx(i), y: C.B - 6, "text-anchor": "middle", style: "font-size:11px" }, "—"); return; }
+  if (!o.all) { el("text", { x: cx(i), y: C.B - 6, "text-anchor": "middle", style: "font-size:11px" }, "—"); return; }
   const x = cx(i) - w / 2, gap = 2;
   // снизу вверх; между слоями — зазор цвета фона, скругление только у верхнего слоя
-  const parts = [[o.first, "var(--ok)"], [o.cards - o.first, "var(--mid)"], [o.bad, "var(--bad)"]].filter(p => p[0] > 0);
+  const parts = [[o.first, "var(--ok)"], [o.cards - o.first, "var(--mid)"], [o.red, "var(--bad)"]].filter(p => p[0] > 0);
   let acc = 0;
   parts.forEach(([n, fill], j) => {
     const y0 = cy(acc), y1 = cy(acc + n), h = y0 - y1 - (j ? gap : 0);
     if (h > 0) el("rect", { x, y: y1, width: w, height: h, rx: j === parts.length - 1 ? 4 : 0, fill });
     acc += n;
   });
-  el("text", { x: cx(i), y: cy(o.seen) - 22, "text-anchor": "middle", class: "val", style: fs }, o.p + "%");
-  el("text", { x: cx(i), y: cy(o.seen) - 7, "text-anchor": "middle", style: "font-size:11px" }, o.seen);
+  if (o.seen) el("text", { x: cx(i), y: cy(o.all) - 22, "text-anchor": "middle", class: "val", style: fs }, o.p + "%");
+  el("text", { x: cx(i), y: cy(o.all) - 7, "text-anchor": "middle", style: "font-size:11px" }, o.all);
   if (C.B - cy(o.first) >= 20 && w >= 18) el("text", { x: cx(i), y: cy(o.first) + 15, "text-anchor": "middle", style: "fill:var(--on-ok);font-weight:700;font-size:" + (dense ? 11 : 12) + "px" }, o.first);
 });
 days.forEach((o, i) => el("text", { x: cx(i), y: 318, "text-anchor": "middle", style: fs }, o.d));
@@ -195,12 +197,16 @@ const tip = document.getElementById("tip");
 function show(i) {
   const o = days[i];
   cols.forEach((c, j) => c.classList.toggle("on", j === i));
+  const t = new Date(Date.now() - 4 * 3600e3), pad = n => String(n).padStart(2, "0");  // день Anki — с 4:00
+  const today = o.iso === `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  const miss = `<span>— не дошёл${today ? " (пока)" : ""}:</span> ${o.miss}`;
   tip.innerHTML = `<b>${o.full}</b>` + (o.seen ?
-    `<span>Карточек за день:</span> ${o.seen}<br>` +
-    `<span>— с первого раза:</span> ${o.first} (${o.p}%)<br>` +
+    `<span>Карточек за день:</span> ${o.all}<br>` +
+    `<span>— с первого раза:</span> ${o.first} (${o.p}% открытых)<br>` +
     `<span>— верно после ошибки:</span> ${o.cards - o.first}<br>` +
-    `<span>— так и не ответил:</span> ${o.bad}<br>` +
-    `<span>Неверных ответов:</span> ${o.ans - o.ok} (всего ответов ${o.ans})` : `<span>Занятий не было</span>`);
+    `<span>— бросил на середине:</span> ${o.bad}<br>` + miss + `<br>` +
+    `<span>Неверных ответов:</span> ${o.ans - o.ok} (всего ответов ${o.ans})`
+    : `<span>Занятий не было</span>` + (o.miss ? `<br><span>Anki ждал карточек:</span> ${o.miss}` : ""));
   tip.hidden = false;
   const box = svg.getBoundingClientRect(), k = box.width / 640;
   let left = (cx(i) + step / 2) * k + 8;
@@ -223,8 +229,8 @@ const tb = document.querySelector("#tbl tbody");
 days.slice().reverse().forEach(o => {
   const tr = document.createElement("tr");
   const strong = o.iv[2] + o.iv[3];
-  tr.innerHTML = o.ans ? `<td>${o.full}</td><td>${o.seen}</td><td>${o.first} (${o.p}%)</td><td>${o.bad}</td><td>${o.ans}</td><td>${o.min}</td><td>${strong}</td>`
-                       : `<td>${o.full}</td><td colspan="5">не занимался</td><td>${strong}</td>`;
+  tr.innerHTML = o.ans ? `<td>${o.full}</td><td>${o.seen}</td><td>${o.first} (${o.p}%)</td><td>${o.red}</td><td>${o.ans}</td><td>${o.min}</td><td>${strong}</td>`
+                       : `<td>${o.full}</td><td colspan="2">не занимался</td><td>${o.red}</td><td colspan="2"></td><td>${strong}</td>`;
   tb.appendChild(tr);
 });
 

@@ -9,6 +9,9 @@ synced (по умолчанию) — копия, скачанная ankiweb_sync
 отвеченные верно за день; «с 1-й попытки» = первый ответ дня по карточке верный; «seen» — все
 карточки, которые были за день (seen − cards = так и не ответил верно, обычно бросил занятие).
 Главный процент страницы — доля карточек с первого раза (first / seen), а не доля верных нажатий.
+«miss» — карточки, которые Anki ждал в этот день (срок = день ответа + revlog.ivl; ivl ≤ 0 — тот же
+день), но Женя их не открыл. Не считаются вторые карточки слова, если первая была в этот день:
+их Anki сам откладывает на завтра (bury siblings). Новые слова сюда не входят.
 «Через сколько дней спросит снова» (iv) — на конец дня у каждой начатой карточки берётся интервал
 из её последнего ответа (revlog.ivl: дни; ≤ 0 — ещё в шагах обучения, то есть сегодня-завтра)
 и раскладывается по корзинам IV_BUCKETS. Растут дальние корзины — слова запоминаются.
@@ -142,19 +145,28 @@ def main():
     first_day = min(per) if per else end
     start = max(first_day, end - dt.timedelta(days=a.days - 1))
     days, state, k = [], {}, 0
+    due, kd = {}, 0  # срок каждой карточки по ответам до начала дня — для «miss»
     for i in range((end - start).days + 1):
         day = start + dt.timedelta(days=i)
         d = per.get(day)
         while k < len(ivl_log) and ivl_log[k][0] <= day:  # состояние карточек на конец дня
             state[ivl_log[k][1]] = ivl_log[k][2]
             k += 1
+        while kd < len(ivl_log) and ivl_log[kd][0] < day:
+            dday, cid, ivl = ivl_log[kd]
+            due[cid] = dday + dt.timedelta(days=ivl) if ivl > 0 else dday
+            kd += 1
+        opened = d["first"] if d else {}
+        opened_notes = {cards[c][0] for c in opened}
+        miss = sum(1 for c, dd in due.items()
+                   if dd <= day and c not in opened and cards[c][0] not in opened_notes)
         iv = [0] * (len(IV_BUCKETS) + 1)
         for ivl in state.values():
             iv[sum(ivl > b for b in IV_BUCKETS)] += 1
         days.append({"iso": day.isoformat(), "ans": d["ans"] if d else 0, "ok": d["ok"] if d else 0,
                      "cards": len(d["okc"]) if d else 0,
                      "first": sum(d["first"].values()) if d else 0,
-                     "seen": len(d["first"]) if d else 0, "iv": iv,
+                     "seen": len(d["first"]) if d else 0, "miss": miss, "iv": iv,
                      "sn": d["sn"] if d else [0] * ns, "sa": d["sa"] if d else [0] * ns,
                      "min": round(sum(d["ms"]) / 60000) if d else 0,
                      "sm": [round(x / 60000) for x in d["ms"]] if d else [0] * ns,
