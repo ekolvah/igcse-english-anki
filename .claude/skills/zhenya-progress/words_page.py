@@ -138,7 +138,7 @@ def main():
     hard = sum(r["hard"] for r in rows)
     sub = (f"Колода «IGCSE English» — слова из заданий Cambridge IGCSE Maths 0580, Physics 0625 и Computer Science 0478. "
            f"Данные Anki на {data_time.day} {MONTHS[data_time.month - 1]} {data_time.year}, "
-           f"{data_time:%H:%M}; страница обновляется каждый день.")
+           f"{data_time:%H:%M}; страница обновляется 4 раза в сутки.")
     with open(os.path.join(HERE, "words_template.html"), encoding="utf-8") as fh:
         html = fh.read()
     html = (html.replace("__SUB__", sub)

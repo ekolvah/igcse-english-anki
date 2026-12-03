@@ -6,7 +6,7 @@
 Первый раз (и если AnkiWeb перестал пускать) — войти, пароль вводится в окне и не сохраняется,
 сохраняется только ключ входа (auth.json там же, вне git):
     python .claude/skills/zhenya-progress/ankiweb_sync.py --login
-Дальше каждый день (так делает GitHub Actions, .github/workflows/report.yml):
+Дальше 4 раза в сутки (так делает GitHub Actions, .github/workflows/report.yml):
     python .claude/skills/zhenya-progress/ankiweb_sync.py
 На сервере GitHub auth.json нет — ключ берётся из переменных ANKIWEB_HKEY и ANKIWEB_ENDPOINT
 (секреты репозитория). ZHENYA_DATA — другая папка для копии (по умолчанию как выше).

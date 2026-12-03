@@ -4,7 +4,7 @@
 
 synced (по умолчанию) — копия, скачанная ankiweb_sync.py; desktop — коллекция Anki на компьютере.
 Шаблон страницы — chart_template.html рядом; строит и выкладывает страницу на GitHub Pages
-.github/workflows/report.yml (каждую ночь).
+.github/workflows/report.yml (4 раза в сутки).
 Считается как в progress.py: «верно» = ответ не «Снова»; «карточек верно» = карточки, хотя бы раз
 отвеченные верно за день; «с 1-й попытки» = первый ответ дня по карточке верный; «seen» — все
 карточки, которые были за день (seen − cards = так и не ответил верно, обычно бросил занятие).
@@ -189,7 +189,7 @@ def main():
     ]
     kpi_html = "\n".join(f'    <div class="kpi"><b>{v}</b><span>{t}</span></div>' for v, t in kpis)
     sub = (f"Колода «IGCSE English», данные Anki на {human(data_time.date())} {data_time.year}, "
-           f"{data_time:%H:%M}. Обновляется автоматически каждый день.")
+           f"{data_time:%H:%M}. Обновляется автоматически 4 раза в сутки: ночью, утром, днём и вечером.")
     with open(os.path.join(HERE, "chart_template.html"), encoding="utf-8") as f:
         html = f.read()
     html = (html.replace("__SUB__", sub).replace("__KPIS__", kpi_html)
