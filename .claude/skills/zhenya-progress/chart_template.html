@@ -7,20 +7,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap">
 <style>
 /* Шаблон для daily_chart.py: подзаголовок, плитки итогов и данные по дням подставляет скрипт.
-   Layout: одна колонка — итог сверху, один рисунок из двух панелей с общей осью дат, под ним таблица */
+   Layout: одна колонка — итог сверху, график дней (столбик = карточки дня в три цвета, над ним % с первого раза), под ним таблица */
 :root {
   --bg: #f6f7f9; --surface: #ffffff; --fg: #1d2330; --muted: #5d6676; --grid: #e2e5ea;
-  --ok: #2f7d5b; --ok-soft: #a9d3bf; --pct: #3a5fb0; --on-ok: #ffffff; --hover: rgba(58, 95, 176, .08);
+  --ok: #2f7d5b; --mid: #f0b429; --bad: #d03b3b; --pct: #3a5fb0; --on-ok: #ffffff; --hover: rgba(58, 95, 176, .08);
   --iv0: #cfe9e5; --iv1: #84c7be; --iv2: #2f978c; --iv3: #0f5c55;
   --s0: #2a78d6; --s1: #eb6834; --s2: #1baf7a; --nw: #7b4fc4;  /* предметы: математика, физика, информатика */  /* «спросит снова через…»: от «скоро» к «нескоро»; в тёмной теме яркость обратная — в тексте цвет не называть */
   --display: "PT Serif", Georgia, serif; --body: "PT Sans", "Segoe UI", Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #14171d; --surface: #1c2028; --fg: #e8ebf0; --muted: #9aa3b2; --grid: #2c323d;
-  --ok: #5cc092; --ok-soft: #2f5a47; --pct: #8fa9ec; --on-ok: #0f241a; --hover: rgba(143, 169, 236, .10); --iv0: #2d5550; --iv1: #2f7068; --iv2: #4fb3a6; --iv3: #a3e6dc; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --nw: #b393ee; color-scheme: dark } }
+  --ok: #5cc092; --mid: #d9a21b; --bad: #e66767; --pct: #8fa9ec; --on-ok: #0f241a; --hover: rgba(143, 169, 236, .10); --iv0: #2d5550; --iv1: #2f7068; --iv2: #4fb3a6; --iv3: #a3e6dc; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --nw: #b393ee; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #14171d; --surface: #1c2028; --fg: #e8ebf0; --muted: #9aa3b2; --grid: #2c323d;
-  --ok: #5cc092; --ok-soft: #2f5a47; --pct: #8fa9ec; --on-ok: #0f241a; --hover: rgba(143, 169, 236, .10); --iv0: #2d5550; --iv1: #2f7068; --iv2: #4fb3a6; --iv3: #a3e6dc; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --nw: #b393ee; color-scheme: dark }
+  --ok: #5cc092; --mid: #d9a21b; --bad: #e66767; --pct: #8fa9ec; --on-ok: #0f241a; --hover: rgba(143, 169, 236, .10); --iv0: #2d5550; --iv1: #2f7068; --iv2: #4fb3a6; --iv3: #a3e6dc; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --nw: #b393ee; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
 main { max-width: 720px; margin: 0 auto; display: grid; gap: 28px; }
@@ -79,15 +79,15 @@ __KPIS__
 
   <section>
     <h2>Занятия по дням</h2>
-    <p class="note">Сверху — какая доля ответов за день верная. Снизу — сколько карточек за день он в итоге ответил верно и сколько из них сразу. Наведите или нажмите на день — все числа этого дня.</p>
+    <p class="note">Столбик — все карточки, которые Женя прошёл за день. Зелёное — ответил с первого раза, жёлтое — ответил верно после ошибки, красное — так и не ответил верно (обычно значит, что бросил занятие на середине). Над столбиком — какая доля карточек с первого раза. Наведите или нажмите на день — все числа этого дня.</p>
     <div class="fig" id="fig">
-      <svg id="chart" viewBox="0 0 640 470" role="img" aria-label="Процент верных ответов и число верно отвеченных карточек по дням"></svg>
+      <svg id="chart" viewBox="0 0 640 330" role="img" aria-label="Карточки по дням: с первого раза, после ошибки и без верного ответа; доля с первого раза"></svg>
       <div class="tip" id="tip" hidden></div>
     </div>
     <div class="legend">
-      <span><i class="line" style="background:var(--pct)"></i>% верных ответов</span>
-      <span><i style="background:var(--ok)"></i>верно с первой попытки</span>
-      <span><i style="background:var(--ok-soft)"></i>верно после ошибки</span>
+      <span><i style="background:var(--ok)"></i>с первого раза</span>
+      <span><i style="background:var(--mid)"></i>верно после ошибки</span>
+      <span><i style="background:var(--bad)"></i>так и не ответил</span>
     </div>
   </section>
 
@@ -131,7 +131,7 @@ __KPIS__
   <section>
     <h2>Те же числа таблицей</h2>
     <div class="tbl"><table id="tbl">
-      <thead><tr><th>День</th><th>Ответов</th><th>Верных</th><th>Карточек верно</th><th>С 1-й попытки</th><th>Минут</th><th>Спросит через 7+ дней</th></tr></thead>
+      <thead><tr><th>День</th><th>Карточек</th><th>С 1-го раза</th><th>Не ответил</th><th>Ответов</th><th>Минут</th><th>Спросит через 7+ дней</th></tr></thead>
       <tbody></tbody>
     </table></div>
   </section>
@@ -145,7 +145,8 @@ const MON = ["янв", "фев", "мар", "апр", "мая", "июн", "июл
 const MONF = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
 days.forEach(o => {
   const [y, m, d] = o.iso.split("-").map(Number);
-  o.p = o.ans ? Math.round(100 * o.ok / o.ans) : null;
+  o.p = o.seen ? Math.round(100 * o.first / o.seen) : null;  // % карточек с первого раза
+  o.bad = o.seen - o.cards;  // карточки дня без верного ответа
   o.d = days.length > 8 ? `${d}.${String(m).padStart(2, "0")}` : `${d} ${MON[m - 1]}`;
   o.full = `${d} ${MONF[m - 1]}`;
 });
@@ -161,62 +162,51 @@ function el(tag, attrs, text, parent = svg) {
 
 const L = 48, R = 624, step = (R - L) / Math.max(days.length, 1), cx = i => L + step * (i + .5);
 const dense = days.length > 8;
-// Панель 1: процент (0–100%)
-const P = { T: 44, B: 150 }, py = v => P.B - v / 100 * (P.B - P.T);
-// Панель 2: карточки (0–max, шаг 20)
-const yMax = Math.max(20, Math.ceil(Math.max(...days.map(o => o.cards), 1) / 20) * 20);
-const C = { T: 230, B: 420 }, cy = v => C.B - v / yMax * (C.B - C.T);
+// Один график: столбик = карточки дня (seen) — зелёное с первого раза, жёлтое после ошибки, красное без верного ответа
+const dTop = Math.max(...days.map(o => o.seen), 1), dStep = dTop > 120 ? 50 : 20;
+const yMax = Math.max(dStep, Math.ceil(dTop / dStep) * dStep);
+const C = { T: 44, B: 296 }, cy = v => C.B - v / yMax * (C.B - C.T);
 
-const cols = days.map((o, i) => el("rect", { x: L + step * i + 1, y: 8, width: step - 2, height: 446, rx: 6, class: "col" }));
+const cols = days.map((o, i) => el("rect", { x: L + step * i + 1, y: 4, width: step - 2, height: 322, rx: 6, class: "col" }));
 
-el("text", { x: L, y: 18, class: "panel" }, "% верных ответов за день");
-[0, 50, 100].forEach(t => {
-  el("line", { x1: L, x2: R, y1: py(t), y2: py(t), class: "grid" });
-  el("text", { x: L - 8, y: py(t) + 4, "text-anchor": "end" }, t + "%");
-});
-// линия рвётся в дни без занятий
-let seg = [];
-const flush = () => { if (seg.length > 1) el("polyline", { points: seg.join(" "), fill: "none", stroke: "var(--pct)", "stroke-width": 2, "stroke-linejoin": "round" }); seg = []; };
-days.forEach((o, i) => { if (o.p == null) flush(); else seg.push(cx(i) + "," + py(o.p)); });
-flush();
-days.forEach((o, i) => {
-  if (o.p == null) return;
-  el("circle", { cx: cx(i), cy: py(o.p), r: dense ? 3.5 : 4.5, fill: "var(--pct)", stroke: "var(--surface)", "stroke-width": 2 });
-  el("text", { x: cx(i), y: py(o.p) - 10, "text-anchor": "middle", class: "val", style: dense ? "font-size:11px" : "" }, o.p + "%");
-});
-
-el("text", { x: L, y: 198, class: "panel" }, "Карточек ответил верно за день");
-for (let t = 0; t <= yMax; t += 20) {
+for (let t = 0; t <= yMax; t += dStep) {
   el("line", { x1: L, x2: R, y1: cy(t), y2: cy(t), class: "grid" });
   el("text", { x: L - 8, y: cy(t) + 4, "text-anchor": "end" }, t);
 }
-const w = Math.min(64, step * .55);
+const w = Math.min(64, step * .55), fs = dense ? "font-size:11px" : "";
 days.forEach((o, i) => {
-  if (!o.ans) { el("text", { x: cx(i), y: C.B - 6, "text-anchor": "middle", style: "font-size:11px" }, "—"); return; }
+  if (!o.seen) { el("text", { x: cx(i), y: C.B - 6, "text-anchor": "middle", style: "font-size:11px" }, "—"); return; }
   const x = cx(i) - w / 2, gap = 2;
-  el("rect", { x, y: cy(o.first), width: w, height: C.B - cy(o.first), fill: "var(--ok)" });
-  const topH = cy(o.first) - cy(o.cards) - gap;
-  if (topH > 0) el("rect", { x, y: cy(o.cards), width: w, height: topH, rx: 4, fill: "var(--ok-soft)" });
-  el("text", { x: cx(i), y: cy(o.cards) - 8, "text-anchor": "middle", class: "val", style: dense ? "font-size:11px" : "" }, o.cards);
+  // снизу вверх; между слоями — зазор цвета фона, скругление только у верхнего слоя
+  const parts = [[o.first, "var(--ok)"], [o.cards - o.first, "var(--mid)"], [o.bad, "var(--bad)"]].filter(p => p[0] > 0);
+  let acc = 0;
+  parts.forEach(([n, fill], j) => {
+    const y0 = cy(acc), y1 = cy(acc + n), h = y0 - y1 - (j ? gap : 0);
+    if (h > 0) el("rect", { x, y: y1, width: w, height: h, rx: j === parts.length - 1 ? 4 : 0, fill });
+    acc += n;
+  });
+  el("text", { x: cx(i), y: cy(o.seen) - 22, "text-anchor": "middle", class: "val", style: fs }, o.p + "%");
+  el("text", { x: cx(i), y: cy(o.seen) - 7, "text-anchor": "middle", style: "font-size:11px" }, o.seen);
   if (C.B - cy(o.first) >= 20 && w >= 18) el("text", { x: cx(i), y: cy(o.first) + 15, "text-anchor": "middle", style: "fill:var(--on-ok);font-weight:700;font-size:" + (dense ? 11 : 12) + "px" }, o.first);
 });
-days.forEach((o, i) => el("text", { x: cx(i), y: 444, "text-anchor": "middle", style: dense ? "font-size:11px" : "" }, o.d));
+days.forEach((o, i) => el("text", { x: cx(i), y: 318, "text-anchor": "middle", style: fs }, o.d));
 
 const tip = document.getElementById("tip");
 function show(i) {
   const o = days[i];
   cols.forEach((c, j) => c.classList.toggle("on", j === i));
-  tip.innerHTML = `<b>${o.full}</b>` + (o.ans ?
-    `<span>Верных ответов:</span> ${o.p}% (${o.ok} из ${o.ans})<br>` +
-    `<span>Карточек ответил верно:</span> ${o.cards}<br>` +
-    `<span>— с первой попытки:</span> ${o.first}<br>` +
-    `<span>— после ошибки:</span> ${o.cards - o.first}` : `<span>Занятий не было</span>`);
+  tip.innerHTML = `<b>${o.full}</b>` + (o.seen ?
+    `<span>Карточек за день:</span> ${o.seen}<br>` +
+    `<span>— с первого раза:</span> ${o.first} (${o.p}%)<br>` +
+    `<span>— верно после ошибки:</span> ${o.cards - o.first}<br>` +
+    `<span>— так и не ответил:</span> ${o.bad}<br>` +
+    `<span>Неверных ответов:</span> ${o.ans - o.ok} (всего ответов ${o.ans})` : `<span>Занятий не было</span>`);
   tip.hidden = false;
   const box = svg.getBoundingClientRect(), k = box.width / 640;
   let left = (cx(i) + step / 2) * k + 8;
   if (left + tip.offsetWidth > box.width) left = (cx(i) - step / 2) * k - tip.offsetWidth - 8;
   tip.style.left = Math.max(0, left) + "px";
-  tip.style.top = (C.T - 20) * k + "px";
+  tip.style.top = (C.T + 10) * k + "px";
 }
 function hide() { tip.hidden = true; cols.forEach(c => c.classList.remove("on")); }
 cols.forEach((c, i) => {
@@ -233,7 +223,7 @@ const tb = document.querySelector("#tbl tbody");
 days.slice().reverse().forEach(o => {
   const tr = document.createElement("tr");
   const strong = o.iv[2] + o.iv[3];
-  tr.innerHTML = o.ans ? `<td>${o.full}</td><td>${o.ans}</td><td>${o.p}%</td><td>${o.cards}</td><td>${o.first}</td><td>${o.min}</td><td>${strong}</td>`
+  tr.innerHTML = o.ans ? `<td>${o.full}</td><td>${o.seen}</td><td>${o.first} (${o.p}%)</td><td>${o.bad}</td><td>${o.ans}</td><td>${o.min}</td><td>${strong}</td>`
                        : `<td>${o.full}</td><td colspan="5">не занимался</td><td>${strong}</td>`;
   tb.appendChild(tr);
 });

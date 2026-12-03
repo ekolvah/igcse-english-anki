@@ -6,7 +6,9 @@ synced (по умолчанию) — копия, скачанная ankiweb_sync
 Шаблон страницы — chart_template.html рядом; строит и выкладывает страницу на GitHub Pages
 .github/workflows/report.yml (каждую ночь).
 Считается как в progress.py: «верно» = ответ не «Снова»; «карточек верно» = карточки, хотя бы раз
-отвеченные верно за день; «с 1-й попытки» = первый ответ дня по карточке верный.
+отвеченные верно за день; «с 1-й попытки» = первый ответ дня по карточке верный; «seen» — все
+карточки, которые были за день (seen − cards = так и не ответил верно, обычно бросил занятие).
+Главный процент страницы — доля карточек с первого раза (first / seen), а не доля верных нажатий.
 «Через сколько дней спросит снова» (iv) — на конец дня у каждой начатой карточки берётся интервал
 из её последнего ответа (revlog.ivl: дни; ≤ 0 — ещё в шагах обучения, то есть сегодня-завтра)
 и раскладывается по корзинам IV_BUCKETS. Растут дальние корзины — слова запоминаются.
@@ -151,7 +153,8 @@ def main():
             iv[sum(ivl > b for b in IV_BUCKETS)] += 1
         days.append({"iso": day.isoformat(), "ans": d["ans"] if d else 0, "ok": d["ok"] if d else 0,
                      "cards": len(d["okc"]) if d else 0,
-                     "first": sum(d["first"].values()) if d else 0, "iv": iv,
+                     "first": sum(d["first"].values()) if d else 0,
+                     "seen": len(d["first"]) if d else 0, "iv": iv,
                      "sn": d["sn"] if d else [0] * ns, "sa": d["sa"] if d else [0] * ns,
                      "min": round(sum(d["ms"]) / 60000) if d else 0,
                      "sm": [round(x / 60000) for x in d["ms"]] if d else [0] * ns,
@@ -164,7 +167,8 @@ def main():
         for j, n in enumerate(d["sa"]):
             subj[j]["recent"] += n
     active = sum(1 for d in days if d["ans"])
-    ans, ok = sum(d["ans"] for d in days), sum(d["ok"] for d in days)
+    ans = sum(d["ans"] for d in days)
+    seen, first = sum(d["seen"] for d in days), sum(d["first"] for d in days)
     avg_min = round(sum(d["min"] for d in days if d["ans"]) / active) if active else 0
 
     def human(day):
@@ -180,7 +184,7 @@ def main():
         (str(started), f"слов начато (из {total_notes})"),
         (str(strong), "карточек помнит прочно — Anki спросит через неделю и позже"),
         (f"{active} из {len(days)}", f"дней с занятиями, {period}"),
-        (f"{round(100 * ok / ans)}%" if ans else "—", "верных ответов за эти дни"),
+        (f"{round(100 * first / seen)}%" if seen else "—", "карточек отвечено с первого раза за эти дни"),
         (f"{avg_min} мин" if active else "—", "в среднем за день занятий"),
     ]
     kpi_html = "\n".join(f'    <div class="kpi"><b>{v}</b><span>{t}</span></div>' for v, t in kpis)
