@@ -12,15 +12,15 @@
   --bg: #f6f7f9; --surface: #ffffff; --fg: #1d2330; --muted: #5d6676; --grid: #e2e5ea;
   --ok: #2f7d5b; --mid: #f0b429; --bad: #d03b3b; --pct: #3a5fb0; --on-ok: #ffffff; --hover: rgba(58, 95, 176, .08);
   --iv0: #cfe9e5; --iv1: #84c7be; --iv2: #2f978c; --iv3: #0f5c55;
-  --s0: #2a78d6; --s1: #eb6834; --s2: #1baf7a; --nw: #7b4fc4;  /* предметы: математика, физика, информатика */  /* «спросит снова через…»: от «скоро» к «нескоро»; в тёмной теме яркость обратная — в тексте цвет не называть */
+  --s0: #2a78d6; --s1: #eb6834; --s2: #1baf7a; --s3: #c2479a; --nw: #7b4fc4;  /* предметы: математика, физика, информатика, общие слова */  /* «спросит снова через…»: от «скоро» к «нескоро»; в тёмной теме яркость обратная — в тексте цвет не называть */
   --display: "PT Serif", Georgia, serif; --body: "PT Sans", "Segoe UI", Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #14171d; --surface: #1c2028; --fg: #e8ebf0; --muted: #9aa3b2; --grid: #2c323d;
-  --ok: #5cc092; --mid: #d9a21b; --bad: #e66767; --pct: #8fa9ec; --on-ok: #0f241a; --hover: rgba(143, 169, 236, .10); --iv0: #2d5550; --iv1: #2f7068; --iv2: #4fb3a6; --iv3: #a3e6dc; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --nw: #b393ee; color-scheme: dark } }
+  --ok: #5cc092; --mid: #d9a21b; --bad: #e66767; --pct: #8fa9ec; --on-ok: #0f241a; --hover: rgba(143, 169, 236, .10); --iv0: #2d5550; --iv1: #2f7068; --iv2: #4fb3a6; --iv3: #a3e6dc; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --s3: #d973b2; --nw: #b393ee; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #14171d; --surface: #1c2028; --fg: #e8ebf0; --muted: #9aa3b2; --grid: #2c323d;
-  --ok: #5cc092; --mid: #d9a21b; --bad: #e66767; --pct: #8fa9ec; --on-ok: #0f241a; --hover: rgba(143, 169, 236, .10); --iv0: #2d5550; --iv1: #2f7068; --iv2: #4fb3a6; --iv3: #a3e6dc; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --nw: #b393ee; color-scheme: dark }
+  --ok: #5cc092; --mid: #d9a21b; --bad: #e66767; --pct: #8fa9ec; --on-ok: #0f241a; --hover: rgba(143, 169, 236, .10); --iv0: #2d5550; --iv1: #2f7068; --iv2: #4fb3a6; --iv3: #a3e6dc; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --s3: #d973b2; --nw: #b393ee; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
 main { max-width: 720px; margin: 0 auto; display: grid; gap: 28px; }
@@ -114,7 +114,7 @@ __KPIS__
 
   <section>
     <h2>Поровну ли по предметам</h2>
-    <p class="note">Новые слова Anki даёт по очереди из трёх предметов. Равномерно — когда доли ниже примерно одинаковые и почти в каждом дне есть все три предмета. Информатику добавили 13 ноября: первые дни её новых слов больше, пока она догоняет.</p>
+    <p class="note">Новые слова Anki даёт по очереди из трёх предметов. Равномерно — когда доли ниже примерно одинаковые и почти в каждом дне есть все три предмета. Информатику добавили 13 ноября: первые дни её новых слов больше, пока она догоняет. «Общие слова» — обычные английские слова не из предметов, которые Женя записал сам (из текстов по английскому); их Anki даёт первыми.</p>
     <div id="shares"></div>
     <h3>Новых слов за день</h3>
     <div class="fig" id="sfig">

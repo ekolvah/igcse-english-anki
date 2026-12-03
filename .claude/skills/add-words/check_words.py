@@ -7,6 +7,7 @@
 и предупреждения (!). Предупреждения — не обязательно ошибки, но каждое надо посмотреть глазами.
 """
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -15,6 +16,20 @@ sys.stdout.reconfigure(encoding="utf-8")
 PROJECT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(PROJECT))
 import build_deck as b  # noqa: E402
+
+
+def committed_decks(paths):
+    """Подколоды из заголовков проверяемых файлов в последнем коммите: подколода, которая есть
+    только в одном файле (6 General English — только в 10_zhenya_words.txt), уже не «новая»."""
+    out = set()
+    for path in paths:
+        try:
+            text = subprocess.run(["git", "show", f"HEAD:{path.relative_to(PROJECT).as_posix()}"],
+                                  cwd=PROJECT, capture_output=True, text=True, encoding="utf-8").stdout
+        except (OSError, ValueError):
+            continue
+        out |= {line[3:].strip() for line in text.splitlines() if line.startswith("## ")}
+    return out
 
 
 def main(paths):
@@ -27,6 +42,7 @@ def main(paths):
         for deck, term, *_ in b.parse(path):
             known_terms[term.lower()].append((path.name, deck))
             known_decks.add(deck)
+    known_decks |= committed_decks(targets)
 
     total = warned = 0
     seen_here = {}

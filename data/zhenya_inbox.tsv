@@ -8,11 +8,11 @@ id	day	word	context	status	result	term
 1794757585108	2026-11-15	There are	There are a number of differing methods	добавлено	несколько, ряд → Question language	a number of
 1794757716247	2026-11-15	Can be used	That can be used to transfer the data	добавлено	использоваться для → Question language	be used to
 1794757973871	2026-11-15	or now more commonly	Bit rate is measured in biys per second(bps) or now more commonly in megabits per second(Mbps)	добавлено	чаще, более распространённо → Question language	more commonly
-1795266688443	2026-11-21	Overalls	Something you wear that is like a shirt and trousers joined together	добавлено	комбинезон → Question language	overalls
-1795266785306	2026-11-21	Outer	In this story, beloging to the group of people in an organization who do not control it	добавлено	внешний → Question language	outer
+1795266688443	2026-11-21	Overalls	Something you wear that is like a shirt and trousers joined together	добавлено	комбинезон → Everyday words	overalls
+1795266785306	2026-11-21	Outer	In this story, beloging to the group of people in an organization who do not control it	добавлено	внешний → Everyday words	outer
 1795266956125	2026-11-21	Executed	To kill someone becsuse they have done something wrong	уже было	уже в колоде: выполнить, исполнить (Computer Science)	execute
-1795267062203	2026-11-21	Fiction	Stories that are made up or invented	добавлено	художественная литература → Question language	fiction
-1795267294063	2026-11-21	Inner	In this story, belonging to the group of people in a organization who control it	добавлено	внутренний → Question language	inner
+1795267062203	2026-11-21	Fiction	Stories that are made up or invented	добавлено	художественная литература → Everyday words	fiction
+1795267294063	2026-11-21	Inner	In this story, belonging to the group of people in a organization who control it	добавлено	внутренний → Everyday words	inner
 1795390808910	2026-11-22	Oscillation	A student determines this average period of oscillation	уже было	уже в колоде: колебание (Physics)	oscillation
 1795390851679	2026-11-22	Pendulum	Of oscillation of a simple pendulum	уже было	уже в колоде: маятник (Physics)	pendulum
 1795390881095	2026-11-22	Accurate	Gives the most accurate value for period	добавлено	точный → Practical skills	accurate
@@ -23,40 +23,40 @@ id	day	word	context	status	result	term
 1795544572118	2026-11-24	Uniform		уже было	уже в колоде: однородный; равномерный (Physics)	uniform
 1795544632972	2026-11-24	Determines		уже было	уже в колоде: определить (Physics)	determine
 1795544652395	2026-11-24	Single		добавлено	один, единственный → Practical skills	single
-1795637174301	2026-11-25	Fluent		добавлено	беглый → Question language	fluent
-1795637195337	2026-11-25	Avoid		добавлено	избегать → Question language	avoid
-1795637246232	2026-11-25	Entertainment		добавлено	развлечение → Question language	entertainment
-1795637283822	2026-11-25	Repetition		добавлено	повторение → Question language	repetition
-1795637331320	2026-11-25	Convenient		добавлено	удобный → Question language	convenient
-1795637369922	2026-11-25	Distracting		добавлено	отвлекающий → Question language	distracting
-1795637411923	2026-11-25	Nevertheless		добавлено	тем не менее → Question language	nevertheless
-1795637442728	2026-11-25	Numerous		добавлено	многочисленный → Question language	numerous
-1795637479146	2026-11-25	Furthermore		добавлено	кроме того → Question language	furthermore
-1795637500815	2026-11-25	Since		добавлено	с тех пор как; так как → Question language	since
-1795875643636	2026-11-28	Grew up	Li Daniels grew in the Malaysian city of Malacca	добавлено	вырасти → Question language	grow up
-1795875768917	2026-11-28	Tough	To study economics ten years ago she found things tough	добавлено	трудный → Question language	tough
-1795876298457	2026-11-28	Banned	But Li's mother had always banned her from the kitchen	добавлено	запрещать → Question language	ban
-1795883073898	2026-11-28	through	We spend time running through our lines	добавлено	прорепетировать → Question language	run through
-1795883095975	2026-11-28	front	in front of a big audience	добавлено	перед → Question language	in front of
-1795883119710	2026-11-28	audience	in front of a big audience	добавлено	зрители → Question language	audience
-1795883156748	2026-11-28	exhausting	Acting is mentally and physically exhausting	добавлено	изнурительный → Question language	exhausting
-1795883180807	2026-11-28	eventually	When I eventually get home	добавлено	в конце концов → Question language	eventually
+1795637174301	2026-11-25	Fluent		добавлено	беглый → Everyday words	fluent
+1795637195337	2026-11-25	Avoid		добавлено	избегать → Everyday words	avoid
+1795637246232	2026-11-25	Entertainment		добавлено	развлечение → Everyday words	entertainment
+1795637283822	2026-11-25	Repetition		добавлено	повторение → Everyday words	repetition
+1795637331320	2026-11-25	Convenient		добавлено	удобный → Everyday words	convenient
+1795637369922	2026-11-25	Distracting		добавлено	отвлекающий → Everyday words	distracting
+1795637411923	2026-11-25	Nevertheless		добавлено	тем не менее → Everyday words	nevertheless
+1795637442728	2026-11-25	Numerous		добавлено	многочисленный → Everyday words	numerous
+1795637479146	2026-11-25	Furthermore		добавлено	кроме того → Everyday words	furthermore
+1795637500815	2026-11-25	Since		добавлено	с тех пор как; так как → Everyday words	since
+1795875643636	2026-11-28	Grew up	Li Daniels grew in the Malaysian city of Malacca	добавлено	вырасти → Everyday words	grow up
+1795875768917	2026-11-28	Tough	To study economics ten years ago she found things tough	добавлено	трудный → Everyday words	tough
+1795876298457	2026-11-28	Banned	But Li's mother had always banned her from the kitchen	добавлено	запрещать → Everyday words	ban
+1795883073898	2026-11-28	through	We spend time running through our lines	добавлено	прорепетировать → Everyday words	run through
+1795883095975	2026-11-28	front	in front of a big audience	добавлено	перед → Everyday words	in front of
+1795883119710	2026-11-28	audience	in front of a big audience	добавлено	зрители → Everyday words	audience
+1795883156748	2026-11-28	exhausting	Acting is mentally and physically exhausting	добавлено	изнурительный → Everyday words	exhausting
+1795883180807	2026-11-28	eventually	When I eventually get home	добавлено	в конце концов → Everyday words	eventually
 1795883201487	2026-11-28	mission	on my third space mission	добавлено	миссия → Space physics	mission
-1795883237878	2026-11-28	occasions	On both previous occasions, I carried out	добавлено	случай → Question language	occasion
-1795883264791	2026-11-28	carried	I carried out repairs to the Space Station	добавлено	выполнять → Question language	carry out
-1795883297787	2026-11-28	repairs	carried out repairs to the Space Station	добавлено	ремонт → Question language	repair
+1795883237878	2026-11-28	occasions	On both previous occasions, I carried out	добавлено	случай → Everyday words	occasion
+1795883264791	2026-11-28	carried	I carried out repairs to the Space Station	добавлено	выполнять → Everyday words	carry out
+1795883297787	2026-11-28	repairs	carried out repairs to the Space Station	добавлено	ремонт → Everyday words	repair
 1795883317263	2026-11-28	spacewalks	doing research, spacewalks and lots of everyday tasks	добавлено	выход в открытый космос → Space physics	spacewalk
-1795883342041	2026-11-28	adopted	I'll have adopted all the eating, sleeping and exercise patterns	добавлено	перенять → Question language	adopt
-1795883364752	2026-11-28	patterns	eating, sleeping and exercise patterns that we have to follow	добавлено	закономерность → Question language	pattern
-1795883392660	2026-11-28	conversations	the conversations are unlikely to be relaxed	добавлено	разговор → Question language	conversation
-1795883435323	2026-11-28	prepare	however carefully you prepare	добавлено	готовить(ся) → Question language	prepare
-1795883463220	2026-11-28	compete	I wouldn't be able to compete	добавлено	соревноваться → Question language	compete
-1795883489295	2026-11-28	meal	I always have a large meal	добавлено	приём пищи → Question language	meal
-1795883511596	2026-11-28	awake	I still often lie awake for much of the night	добавлено	не спящий → Question language	awake
-1795883535073	2026-11-28	been	Although I've been a surgeon for over 15 years	добавлено	был(а) … в течение → Question language	have been … for
-1795883560475	2026-11-28	aimed	cartoons aimed at teenagers	добавлено	рассчитанный на → Question language	aimed at
-1795883581646	2026-11-28	restful	find it restful	добавлено	спокойный → Question language	restful
-1795883606264	2026-11-28	satisfying	and I find it restful and satisfying	добавлено	приносящий удовлетворение → Question language	satisfying
-1796042075339	2026-11-30	Restriction	Should social media have an age restriction	добавлено	ограничение → 00 Question language	restriction
-1796042604671	2026-11-30	Friendship	Can online friendships be as meaningful as real-life frendships	добавлено	дружба → 00 Question language	friendship
-1796047957635	2026-11-30	Endorsement	Speaking Endorsement	добавлено	отметка, одобрение (в документе) → 00 Question language	endorsement
+1795883342041	2026-11-28	adopted	I'll have adopted all the eating, sleeping and exercise patterns	добавлено	перенять → Everyday words	adopt
+1795883364752	2026-11-28	patterns	eating, sleeping and exercise patterns that we have to follow	добавлено	закономерность → Everyday words	pattern
+1795883392660	2026-11-28	conversations	the conversations are unlikely to be relaxed	добавлено	разговор → Everyday words	conversation
+1795883435323	2026-11-28	prepare	however carefully you prepare	добавлено	готовить(ся) → Everyday words	prepare
+1795883463220	2026-11-28	compete	I wouldn't be able to compete	добавлено	соревноваться → Everyday words	compete
+1795883489295	2026-11-28	meal	I always have a large meal	добавлено	приём пищи → Everyday words	meal
+1795883511596	2026-11-28	awake	I still often lie awake for much of the night	добавлено	не спящий → Everyday words	awake
+1795883535073	2026-11-28	been	Although I've been a surgeon for over 15 years	добавлено	был(а) … в течение → Everyday words	have been … for
+1795883560475	2026-11-28	aimed	cartoons aimed at teenagers	добавлено	рассчитанный на → Everyday words	aimed at
+1795883581646	2026-11-28	restful	find it restful	добавлено	спокойный → Everyday words	restful
+1795883606264	2026-11-28	satisfying	and I find it restful and satisfying	добавлено	приносящий удовлетворение → Everyday words	satisfying
+1796042075339	2026-11-30	Restriction	Should social media have an age restriction	добавлено	ограничение → Everyday words	restriction
+1796042604671	2026-11-30	Friendship	Can online friendships be as meaningful as real-life frendships	добавлено	дружба → Everyday words	friendship
+1796047957635	2026-11-30	Endorsement	Speaking Endorsement	добавлено	отметка, одобрение (в документе) → Everyday words	endorsement

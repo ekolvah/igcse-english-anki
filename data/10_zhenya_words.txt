@@ -2,6 +2,8 @@
 # Строки дописывает ночью Claude (.claude/skills/add-words/nightly_prompt.md) или агент на компьютере;
 # история и статус каждого слова — data/zhenya_inbox.tsv. Такие слова идут первыми (build_deck.py).
 # Подколоды — только существующие (заголовки как в других data/*.txt), новые — с согласия пользователя.
+# Общие английские слова не из предметов (рассказы, интервью, эссе в учебниках английского) —
+# в «6 General English::Everyday words» (решение 2026-12-03; эта подколода есть только в этом файле).
 # Формат: term | русский | definition (simple English) | example | flag
 
 ## 5 Computer Science 0478::02 Data transmission
@@ -13,6 +15,18 @@ stream of bits | поток битов | a long line of 0s and 1s sent one after
 a number of | несколько, ряд | more than one, but not an exact number | There are a number of different methods. |
 be used to | использоваться для | to be the tool or way to do something | Which method can be used to transfer the data? |
 more commonly | чаще, более распространённо | happening or used more often | Bit rate is measured in bits per second or, more commonly, in megabits per second. |
+
+## 3 Physics 0625::00 Practical skills
+accurate | точный | very close to the true or exact value | Which method gives the most accurate value for the period? |
+thickness | толщина | how thick something is; the distance between its two opposite sides | Measure the thickness of the wire. |
+metal strip | металлическая полоска | a long, thin, flat piece of metal | The metal strip bends when it is heated. |
+single | один, единственный | only one; not more than one | Use a single wire to join the two parts. |
+
+## 3 Physics 0625::06 Space physics
+mission | миссия, задание | an important job that people are sent to do, often far away | This is the third space mission of the astronaut. |
+spacewalk | выход в открытый космос | work that an astronaut does outside the spacecraft | The astronaut did a spacewalk to fix the antenna. |
+
+## 6 General English::Everyday words
 overalls | комбинезон | clothes like a shirt and trousers joined in one piece, worn to keep other clothes clean | The workers wore blue overalls in the factory. |
 outer | внешний | on the outside; far from the centre or the inside | In this story, the outer group does not control the organization. |
 inner | внутренний | on the inside; close to the centre | In this story, the inner group controls the organization. |
@@ -52,13 +66,3 @@ satisfying | приносящий удовлетворение | giving you a pl
 restriction | ограничение | a rule or limit that stops people from doing something | Should social media have an age restriction? |
 friendship | дружба | a close and kind relationship between friends | Can online friendships be as meaningful as real-life friendships? |
 endorsement | отметка, одобрение (в документе) | an official note or approval added to a document | Speaking Endorsement |
-
-## 3 Physics 0625::00 Practical skills
-accurate | точный | very close to the true or exact value | Which method gives the most accurate value for the period? |
-thickness | толщина | how thick something is; the distance between its two opposite sides | Measure the thickness of the wire. |
-metal strip | металлическая полоска | a long, thin, flat piece of metal | The metal strip bends when it is heated. |
-single | один, единственный | only one; not more than one | Use a single wire to join the two parts. |
-
-## 3 Physics 0625::06 Space physics
-mission | миссия, задание | an important job that people are sent to do, often far away | This is the third space mission of the astronaut. |
-spacewalk | выход в открытый космос | work that an astronaut does outside the spacecraft | The astronaut did a spacewalk to fix the antenna. |

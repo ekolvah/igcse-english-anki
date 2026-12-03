@@ -23,7 +23,7 @@ _found = glob.glob(os.path.join(os.environ.get("APPDATA", ""), "Anki2", "*", "co
 PROFILE = os.environ.get("ANKI_PROFILE") or (os.path.dirname(_found[0]) if len(_found) == 1 else "")
 ROOT = "IGCSE English"
 STREAM_OF_TOP = {"0": "Maths", "1": "Maths", "2": "Maths", "3": "Physics", "4": "Physics",
-                 "5": "Computer Science"}
+                 "5": "Computer Science", "6": "General English"}
 INBOX = "Новые слова"  # колода-ящик: сюда Женя пишет незнакомые слова (inbox.py; создаёт anki_settings.py)
 IGCSE_MODELS = (1730716800, 1730803200)  # типы записей колоды (старый и MODEL_ID из build_deck.py)
 ROLLOVER_H = 4  # новый день в Anki начинается в 4:00

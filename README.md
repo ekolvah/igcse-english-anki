@@ -14,6 +14,7 @@
 | 3 Physics 0625 | практические навыки и оборудование + 6 тем из syllabus (плюс слова из учебника Hodder Physics: steady speed, from rest, Hooke's law, stopping distance, filament lamp, mains, appliance, opaque, tracer…) |
 | 4 Answer phrases | готовые фразы для письменных ответов по физике (as X increases…, so / therefore…) |
 | 5 Computer Science 0478 | информатика: язык заданий (tick one box, complete the paragraph, use the terms from the list, benefit / drawback…) + 10 тем syllabus (binary, packet, CPU, register, compiler, phishing, flowchart, trace table, array, primary key, logic gate…); формулировки — из экзаменов 0478 2024 года |
+| 6 General English | обычные английские слова не из предметов, которые Женя сам записал из текстов по английскому (рассказы, интервью, эссе): friendship, audience, nevertheless… |
 
 Типы карточек. **В обеих ответ нужно напечатать**, просто посмотреть не получится:
 1. **EN → RU**: показано английское слово, оно произносится вслух (британский TTS телефона). Нужно напечатать перевод по-русски. На обороте полный перевод, простое английское определение и пример.
@@ -63,6 +64,7 @@
   - «Maths» — подколоды 0 Maths question language, 1 Command words, 2 Maths 0580;
   - «Physics» — подколоды 3 Physics 0625, 4 Answer phrases (Physics);
   - «Computer Science» — подколода 5 Computer Science 0478;
+  - «General English» — подколода 6 General English (только слова, которые Женя записал сам);
   - в каждом: **10 новых в день**, максимальный интервал **60 дней** (чтобы каждое слово всплыло до экзамена хотя бы раз в 2 месяца), порог пиявки 5;
   - у главной колоды «IGCSE English» («По умолчанию»): 20 новых, 300 повторений — это общий потолок, он должен быть не меньше суммы;
   - новые карточки идут вперемешку: слово из Maths, слово из Physics, слово из Computer Science… Сначала язык заданий (формулировки, command words, answer phrases), потом темы;

@@ -273,13 +273,15 @@ def parse(path: Path):
 
 
 # Порядок новых карточек: части идут параллельно по кругу (Maths, Physics, Computer Science,
-# Maths, …; кончилась одна часть — дальше остальные), внутри части —
+# General English, Maths, …; кончилась одна часть — дальше остальные), внутри части —
 # подколоды верхнего уровня в этом порядке (сначала язык заданий), подколоды — по алфавиту
 # полного имени (как сортирует Anki), записи — по порядку в data/*.txt.
 STREAMS = {
     "Maths": ["0 Maths question language", "1 Command words", "2 Maths 0580"],
     "Physics": ["4 Answer phrases (Physics)", "3 Physics 0625"],
     "Computer Science": ["5 Computer Science 0478"],
+    # общие английские слова не из предметов — те, что Женя сам записал из текстов (решение 2026-12-03)
+    "General English": ["6 General English"],
 }
 
 
