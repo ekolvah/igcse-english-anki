@@ -66,3 +66,10 @@ satisfying | приносящий удовлетворение | giving you a pl
 restriction | ограничение | a rule or limit that stops people from doing something | Should social media have an age restriction? |
 friendship | дружба | a close and kind relationship between friends | Can online friendships be as meaningful as real-life friendships? |
 endorsement | отметка, одобрение (в документе) | an official note or approval added to a document | Speaking Endorsement |
+
+## 3 Physics 0625::06 Space physics
+observer | наблюдатель | a person who watches something carefully | An observer on Earth sees the Moon change shape. |
+
+## 3 Physics 0625::01 Motion, forces and energy
+surface | поверхность | the outside or top part of something | The block rests on a rough surface. |
+occupy | занимать (место, объём) | to fill a space or take up a place | A gas will occupy all the space in its container. |
