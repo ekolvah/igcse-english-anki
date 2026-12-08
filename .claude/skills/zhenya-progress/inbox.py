@@ -21,6 +21,7 @@ synced (по умолчанию) — копия, скачанная ankiweb_sync
 В GitHub Actions пишет в $GITHUB_OUTPUT waiting=<сколько ждёт>.
 """
 import argparse
+import datetime as dt
 import os
 import re
 import shutil
@@ -36,6 +37,18 @@ LOG = os.environ.get("ZHENYA_INBOX_LOG") or os.path.join(ROOT_DIR, "data", "zhen
 COLUMNS = ["id", "day", "word", "context", "status", "result", "term"]
 WAITING, UNCLEAR, GONE = "ждёт", "непонятно", "удалено"
 DONE = ("добавлено", "уже было")  # обработано: термин в колоде, запись убирается из ящика
+
+
+def phone_time(con, checked):
+    """Последнее, что Женя сделал на телефоне и что уже дошло до AnkiWeb: ответ на карточку (revlog,
+    без переносов срока — у них ease 0) или слово в ящике (id записи в журнале LOG). Сам AnkiWeb
+    время синхронизации телефона не отдаёт, а время файла коллекции — это время скачивания копии.
+    checked — это время скачивания: записи журнала позже него (журнал из git новее старой копии)
+    не считаются. None — ничего нет."""
+    last = con.execute("select max(id) from revlog where ease > 0 and type in (0, 1, 2, 3)").fetchone()[0] or 0
+    until = checked.timestamp() * 1000
+    last = max([last] + [int(i) for i in read_log() if i.isdigit() and int(i) <= until])
+    return dt.datetime.fromtimestamp(last / 1000) if last else None
 
 
 def text(field):

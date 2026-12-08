@@ -55,6 +55,19 @@ READ_MIN = 5   # мин: самый короткий сеанс (одно сло
 MONTHS = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 
 
+def when(t):
+    return f"{t.day} {MONTHS[t.month - 1]}{'' if t.year == dt.date.today().year else f' {t.year}'}, {t:%H:%M}"
+
+
+def data_note(phone, checked):
+    """Подпись страниц: до какого момента дошли данные с телефона Жени и когда страница их проверяла.
+    phone — inbox.phone_time (последний ответ или записанное слово), checked — время скачивания копии."""
+    got = (f"С телефона Жени пришли данные по {when(phone)} (его последний ответ или записанное слово). "
+           if phone else "С телефона Жени ещё ничего не пришло. ")
+    return (got + "Что он сделал позже, появится здесь только после синхронизации Anki на телефоне. "
+            f"Страница проверяет AnkiWeb 4 раза в сутки, последняя проверка — {when(checked)}.")
+
+
 def words(n, one, few, many):
     n10, n100 = n % 10, n % 100
     w = one if n10 == 1 and n100 != 11 else few if 2 <= n10 <= 4 and not 12 <= n100 <= 14 else many
@@ -70,11 +83,12 @@ def main():
     src_file = os.path.join(src_dir, "collection.anki2")
     if not os.path.exists(src_file):
         sys.exit(f"Нет коллекции: {src_file}")
-    data_time = dt.datetime.fromtimestamp(os.path.getmtime(src_file))
+    checked = dt.datetime.fromtimestamp(os.path.getmtime(src_file))
     ns = len(SUBJECTS)
 
     con, tmp = p.open_copy(src_dir)
     try:
+        phone = ib.phone_time(con, checked)
         decks = {}  # deck id -> номер предмета в SUBJECTS
         for did, name in con.execute("select id, name from decks"):
             parts = name.split("\x1f")
@@ -201,8 +215,7 @@ def main():
         (f"{avg_min} мин" if active else "—", "в среднем за день занятий"),
     ]
     kpi_html = "\n".join(f'    <div class="kpi"><b>{v}</b><span>{t}</span></div>' for v, t in kpis)
-    sub = (f"Колода «IGCSE English», данные Anki на {human(data_time.date())} {data_time.year}, "
-           f"{data_time:%H:%M}. Обновляется автоматически 4 раза в сутки: ночью, утром, днём и вечером.")
+    sub = f"Колода «IGCSE English». {data_note(phone, checked)}"
     with open(os.path.join(HERE, "chart_template.html"), encoding="utf-8") as f:
         html = f.read()
     html = (html.replace("__SUB__", sub).replace("__KPIS__", kpi_html)

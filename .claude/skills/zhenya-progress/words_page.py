@@ -27,7 +27,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import progress as p  # noqa: E402
 from ankiweb_sync import DATA_DIR  # noqa: E402
-from daily_chart import MONTHS, ROOT_DIR, HERE  # noqa: E402
+from daily_chart import MONTHS, ROOT_DIR, HERE, data_note  # noqa: E402
 import inbox as ib  # noqa: E402
 
 OUT = os.path.join(ROOT_DIR, "out", "zhenya-words.html")
@@ -74,11 +74,12 @@ def main():
     src_file = os.path.join(src_dir, "collection.anki2")
     if not os.path.exists(src_file):
         sys.exit(f"Нет коллекции: {src_file}")
-    data_time = dt.datetime.fromtimestamp(os.path.getmtime(src_file))
+    checked = dt.datetime.fromtimestamp(os.path.getmtime(src_file))
     hard_from = (dt.datetime.now() - dt.timedelta(days=HARD_DAYS)).timestamp() * 1000
 
     con, tmp = p.open_copy(src_dir)
     try:
+        phone = ib.phone_time(con, checked)
         decks = {did: name for did, name in con.execute("select id, name from decks")
                  if name.split("\x1f")[0] == p.ROOT and "\x1f" in name}
         ids = ",".join(map(str, decks))
@@ -137,8 +138,7 @@ def main():
     count = {k: sum(r["s"] == k for r in rows) for k in ("learn", "done", "new")}
     hard = sum(r["hard"] for r in rows)
     sub = (f"Колода «IGCSE English» — слова из заданий Cambridge IGCSE Maths 0580, Physics 0625 и Computer Science 0478. "
-           f"Данные Anki на {data_time.day} {MONTHS[data_time.month - 1]} {data_time.year}, "
-           f"{data_time:%H:%M}; страница обновляется 4 раза в сутки.")
+           f"{data_note(phone, checked)}")
     with open(os.path.join(HERE, "words_template.html"), encoding="utf-8") as fh:
         html = fh.read()
     html = (html.replace("__SUB__", sub)
