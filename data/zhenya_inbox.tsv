@@ -64,3 +64,42 @@ id	day	word	context	status	result	term
 1796420273415	2026-12-04	Surface		добавлено	поверхность → Motion, forces and energy	surface
 1796420391593	2026-12-04	Substance		уже было	уже в колоде: вещество (Physics)	substance
 1796420433173	2026-12-04	Occupies		добавлено	занимать (место, объём) → Motion, forces and energy	occupy
+1797161983339	2026-12-13	Plants in general	General	добавлено	растение → Everyday words	plant
+1797162049508	2026-12-13	Promises	Promises or decisions to do something	добавлено	обещание → Everyday words	promise
+1797162064022	2026-12-13	Decisions	Promises or decisions to do something	уже было	уже в колоде: условие, решение (Computer Science)	decision
+1797162124758	2026-12-13	Consequence	A consequence or effect	добавлено	последствие → Everyday words	consequence
+1797162198487	2026-12-13	Effect	A consequence or effect	добавлено	эффект, влияние → Everyday words	effect
+1797162267477	2026-12-13	Amount	The total amount that can be contained or produced	добавлено	количество → Everyday words	amount
+1797162284292	2026-12-13	Contained	The total amount that can be contained or produced	уже было	уже в колоде: содержит (Maths)	contains
+1797162367866	2026-12-13	Particular area	A particular area or part of the world	добавлено	определённый, конкретный → Everyday words	particular
+1797162627781	2026-12-13	Certain	To make something certain to happen	уже было	уже в колоде: достоверное (событие) (Maths); значение «наверняка» дописано	certain
+1797162816655	2026-12-13	Believing	The characteristic of believing that good things will happen on the future	добавлено	верить, полагать → Everyday words	believe
+1797164369337	2026-12-13	landmass	A large landmass usually made up of several contries	добавлено	массив суши → Everyday words	landmass
+1797164378859	2026-12-13	Made up	A large landmass usually made up of several contries	добавлено	состоящий из → Everyday words	made up of
+1797164390917	2026-12-13	Several	A large landmass usually made up of several contries	добавлено	несколько → Everyday words	several
+1797167538156	2026-12-13	Washing	After washing the shirt several times, the ink stain has virtually disappeared	добавлено	мыть, стирать → Everyday words	wash
+1797167543120	2026-12-13	Ink	Blue ink spilled on the environmental report.	добавлено	чернила → Everyday words	ink
+1797167561534	2026-12-13	Disappeared	The dark stain on the shirt disappeared after washing.	добавлено	исчезать → Everyday words	disappear
+1797167601174	2026-12-13	Lexembrourg	Luxembourg is a small European country in the EU.	добавлено	Люксембург → Everyday words	Luxembourg
+1797167622436	2026-12-13	Laws	A state can pass laws to protect local nature.	добавлено	закон → Everyday words	law
+1797167630381	2026-12-13	Protect	A state can pass laws to protect local nature.	добавлено	защищать → Everyday words	protect
+1797167639652	2026-12-13	State	A state can pass laws to protect local nature.	уже было	уже в колоде: назвать (Physics/Maths); значение «государство, штат» дописано	state
+1797167658861	2026-12-13	Overgrown	The park path was overgrown with weeds and bushes.	добавлено	заросший → Everyday words	overgrown
+1797167667754	2026-12-13	Weeds	The park path was overgrown with weeds and bushes.	добавлено	сорняк → Everyday words	weed
+1797167678590	2026-12-13	Bushes	The park path was overgrown with weeds and bushes.	добавлено	куст → Everyday words	bush
+1797167706318	2026-12-13	Vegetation	Dense vegetation grows along the riverbanks.	добавлено	растительность → Everyday words	vegetation
+1797167724775	2026-12-13	Riverbanks	Dense vegetation grows along the riverbanks.	добавлено	берег реки → Everyday words	riverbank
+1797167751470	2026-12-13	Northern	The northern part of the country gets colder winters.	добавлено	северный → Everyday words	northern
+1797167793227	2026-12-13	Campaign	A school campaign helped reduce plastic waste.	добавлено	кампания → Everyday words	campaign
+1797167814461	2026-12-13	Major	Climate change is a major global issue.	добавлено	крупный, важный → Everyday words	major
+1797167852000	2026-12-13	Purchasing	The purchasing team buys eco-friendly supplies for the office.	добавлено	закупка, покупка → Everyday words	purchasing
+1797167865792	2026-12-13	Supplies	The purchasing team buys eco-friendly supplies for the office.	добавлено	запасы, материалы → Everyday words	supplies
+1797167885374	2026-12-13	Stadium	The new stadium uses solar panels on its roof.	добавлено	стадион → Everyday words	stadium
+1797167902129	2026-12-13	Capacity	The hall has a capacity of 500 people.	уже было	уже в колоде: вместимость, ёмкость (Maths); значение «число людей» дописано	capacity
+1797167920511	2026-12-13	Honour	Governments must honour their promises to cut emissions.	добавлено	выполнять (обещание); честь → Everyday words	honour
+1797167940608	2026-12-13	promises	Governments must honour their promises to cut emissions.	уже было	уже в колоде: обещание (General English)	promise
+1797167950887	2026-12-13	Emissions	Governments must honour their promises to cut emissions.	добавлено	выброс → Everyday words	emission
+1797167979734	2026-12-13	Ensure	Clear rules ensure that everyone stays safe.	уже было	уже в колоде: обеспечивать, гарантировать (Computer Science)	ensure
+1797168002323	2026-12-13	Hiker	A hiker easily gets lost in dense fog without a map.	добавлено	турист-пешеход → Everyday words	hiker
+1797168019286	2026-12-13	Dense	A hiker easily gets lost in dense fog without a map.	добавлено	густой, плотный → Everyday words	dense
+1797168057951	2026-12-13	Commitment	Reaching green goals takes real commitment from everyone.	добавлено	обязательство, преданность → Everyday words	commitment		

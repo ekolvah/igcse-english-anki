@@ -351,7 +351,7 @@ syntax error | синтаксическая ошибка | a mistake in the gram
 logic error | логическая ошибка | the program runs but gives the wrong result | Using < instead of > |
 flow line | линия потока (стрелка) | an arrow that shows the order of steps in a diagram of an algorithm | |
 terminator | терминатор (начало или конец блок-схемы) | the oval shape for Start and Stop in a flowchart | |
-decision | условие (ромб в блок-схеме), решение | a Yes/No question in a flowchart with two ways out | IS Number > 100? |
+decision | условие (ромб в блок-схеме), решение | a Yes/No question in a flowchart with two ways out; in general — a choice that you make after thinking | IS Number > 100? |
 
 ## 5 Computer Science 0478::08 Programming
 declare | объявить (переменную) | to give a name and data type to a variable before using it | DECLARE Total : INTEGER |

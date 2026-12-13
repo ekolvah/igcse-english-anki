@@ -73,3 +73,37 @@ observer | наблюдатель | a person who watches something carefully | A
 ## 3 Physics 0625::01 Motion, forces and energy
 surface | поверхность | the outside or top part of something | The block rests on a rough surface. |
 occupy | занимать (место, объём) | to fill a space or take up a place | A gas will occupy all the space in its container. |
+
+## 6 General English::Everyday words
+plant | растение | a living thing that grows in soil and has leaves and roots | Plants in general need light and water to grow. |
+promise | обещание; обещать | to say that you will definitely do something | Governments must keep their promises to cut emissions. |
+consequence | последствие | something that happens because of an action | A consequence of pollution is poor air quality. |
+effect | эффект, влияние | a change that is caused by something else | Describe the effect of heat on the metal. |
+amount | количество | how much of something there is | The amount of water in the tank is 40 litres. |
+particular | определённый, конкретный | one single thing or place, not any other | The plant grows in a particular area of the world. |
+believe | верить, полагать | to feel sure that something is true or will happen | People who believe in a better future work harder. |
+landmass | массив суши | a very large area of land, such as a continent | A large landmass is usually made up of several countries. |
+made up of | состоящий из | formed from different parts | The group is made up of five students. |
+several | несколько | more than two, but not many | After washing the shirt several times, the stain has gone. |
+wash | мыть, стирать | to clean something with water and soap | Wash the shirt in warm water. |
+ink | чернила | the coloured liquid used for writing or printing | Blue ink spilled on the environmental report. |
+disappear | исчезать | to go away so that you cannot see it any more | The dark stain on the shirt disappeared after washing. |
+Luxembourg | Люксембург | a small European country between Belgium, France and Germany | Luxembourg is a small European country in the EU. |
+law | закон | a rule made by a government that everyone must follow | A state can pass laws to protect local nature. |
+protect | защищать | to keep someone or something safe from harm | Laws protect local nature. |
+overgrown | заросший | covered with too many wild plants | The park path was overgrown with weeds and bushes. |
+weed | сорняк | a wild plant that grows where people do not want it | The garden is full of weeds. |
+bush | куст | a plant with many thin branches, smaller than a tree | The path was covered with bushes. |
+vegetation | растительность | all the plants that grow in one place | Dense vegetation grows along the riverbanks. |
+riverbank | берег реки | the land along the side of a stream of water | Dense vegetation grows along the riverbanks. |
+northern | северный | in the top part of a map; towards the cold end of the Earth | The northern part of the country gets colder winters. |
+campaign | кампания | a planned set of actions to get a result, such as a change in how people behave | A school campaign helped reduce plastic waste. |
+major | крупный, важный | very large or very important | Climate change is a major global issue. |
+purchasing | закупка, покупка | the action of paying money to get things | The purchasing team buys eco-friendly supplies for the office. |
+supplies | запасы, материалы | things that people need for a job or an activity | The team buys supplies for the office. |
+stadium | стадион | a large building for sports with seats around a field | The new stadium uses solar panels on its roof. |
+honour | выполнять (обещание); честь | to do what you said you would do | Governments must honour their promises to cut emissions. |
+emission | выброс | a gas or other substance that goes into the air | Cars produce emissions that harm the air. |
+hiker | турист-пешеход | a person who goes for a long walk in the countryside | A hiker easily gets lost in dense fog without a map. |
+dense | густой, плотный | with many things very close together; hard to see through | A hiker easily gets lost in dense fog. |
+commitment | обязательство, преданность | a strong promise or a serious effort to do something | Reaching green goals takes real commitment from everyone. |

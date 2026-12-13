@@ -212,7 +212,7 @@ perimeter | периметр | the total distance around the edge of a shape | |
 area | площадь | the amount of flat surface a shape covers | | +
 volume | объём | the amount of space inside a 3D shape | | +
 surface area | площадь поверхности | the total area of all the faces of a solid | | +
-capacity | вместимость, ёмкость | how much liquid a container holds | 1 litre = 1000 cm³ | +
+capacity | вместимость, ёмкость | how much liquid a container holds; also the number of people a place can hold | 1 litre = 1000 cm³ | +
 length | длина | how long something is | | +
 width | ширина | how wide something is | | +
 height | высота | how tall something is; the distance at 90° to the base | | +
@@ -271,7 +271,7 @@ collinear | лежащие на одной прямой | points that lie on the
 probability | вероятность | how likely something is to happen, from 0 to 1 | | +
 event | событие | a result or set of results | |
 outcome | исход | one possible result | | +
-certain | достоверное (событие) | probability = 1 | | +
+certain | достоверное (событие) | probability = 1; also sure to happen — to make certain is to make sure | | +
 impossible | невозможное (событие) | probability = 0 | | +
 likely | вероятное | probability more than 0.5 | |
 unlikely | маловероятное | probability less than 0.5 | |

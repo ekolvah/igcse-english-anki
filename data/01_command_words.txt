@@ -8,7 +8,7 @@ calculate | вычислить: формула → подстановка → о
 describe | описать (ЧТО происходит, главные признаки). Не объяснять «почему»! | state the points of a topic / give characteristics and main features | Describe the motion of the car between 0 and 10 s. | +
 explain | объяснить ПОЧЕМУ и/или КАК, с обоснованием (because, so, therefore) | set out purposes or reasons / make the relationships between things clear / say why and/or how and support with relevant evidence | Explain why the metal spoon feels cold. | +
 give | дать короткий ответ (из текста задания или по памяти) | produce an answer from the question or from memory | Give one use of X-rays. |
-state | назвать/сформулировать коротко, без объяснений | express in clear terms | State the unit of force. → newton (N) | +
+state | назвать/сформулировать коротко, без объяснений | express in clear terms; as a noun — a country or a region with its own government | State the unit of force. → newton (N) | +
 sketch | нарисовать от руки схематично, показав главные особенности | make a simple freehand drawing showing the key features | Sketch the graph of y = x². | +
 determine | определить (найти ответ по имеющимся данным). В математике — «установить точно» | Physics: establish an answer using the information available. Maths: establish with certainty | Determine the resistance of the lamp. | +
 
